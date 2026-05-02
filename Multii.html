@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Teknik Mandiri</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#eef2f7;}
+
+/* HERO */
+.hero{
+background:linear-gradient(135deg,#0a3d91,#0f6bdc);
+color:white;
+padding:60px 20px;
+text-align:center;
+}
+
+.logo-box{
+width:120px;
+height:120px;
+border-radius:50%;
+overflow:hidden;
+margin:0 auto 15px;
+background:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.logo-box img{
+width:125%;
+height:130%;
+object-fit:cover;
+transform:translate(-50%,-50%);
+position:relative;
+top:50%;
+left:50%;
+}
+
+/* BUTTON */
+.btn{
+margin-top:12px;
+background:#25D366;
+padding:12px 20px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+display:inline-block;
+font-weight:bold;
+border:none;
+cursor:pointer;
+}
+
+.btn-galeri{
+background:#ffcc00;
+color:#000;
+}
+
+/* SECTION */
+.section{
+padding:30px 15px;
+text-align:center;
+}
+
+.title{
+font-weight:bold;
+margin-bottom:10px;
+color:#0a3d91;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.card{
+background:white;
+padding:14px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* INFO */
+.info{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+/* FORM */
+.form-box{
+background:white;
+padding:15px;
+border-radius:12px;
+max-width:420px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+textarea{height:80px;resize:none;}
+
+/* CTA */
+.cta{
+background:#0a3d91;
+color:white;
+padding:25px;
+margin:20px;
+border-radius:15px;
+text-align:center;
+}
+
+/* FLOAT WA */
+.wa{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+
+<div class="logo-box">
+<img src="logo.jpg">
+</div>
+
+<h2>MULTI TEKNIK MANDIRI</h2>
+<p>Service AC • Kulkas • Mesin Cuci • Kipas Angin • Freezer</p>
+
+<a class="btn"
+href="https://api.whatsapp.com/send?phone=6282322662000"
+target="_blank">
+Booking Cepat
+</a>
+
+<br>
+
+<a class="btn btn-galeri" href="foto.html">
+📸 Lihat Dokumentasi
+</a>
+
+</div>
+
+<!-- LAYANAN -->
+<div class="section">
+<div class="title">LAYANAN KAMI</div>
+
+<div class="grid">
+<div class="card">❄️ Service AC</div>
+<div class="card">🧊 Service Kulkas</div>
+<div class="card">🧺 Mesin Cuci</div>
+<div class="card">🌀 Kipas Angin</div>
+</div>
+</div>
+
+<!-- FORM SERVICE -->
+<div class="section">
+<div class="title">FORM SERVICE</div>
+
+<div class="form-box">
+
+<input type="text" id="nama" placeholder="Nama">
+<input type="text" id="alamat" placeholder="Alamat">
+
+<select id="layanan">
+<option value="AC">Service AC</option>
+<option value="Kulkas">Service Kulkas</option>
+<option value="Mesin Cuci">Service Mesin Cuci</option>
+<option value="Kipas Angin">Service Kipas Angin</option>
+<option value="Freezer">Service Freezer</option>
+</select>
+
+<textarea id="keluhan" placeholder="Keluhan"></textarea>
+
+<button class="btn" onclick="kirimWA()">
+Kirim ke WhatsApp
+</button>
+
+</div>
+</div>
+
+<!-- INFORMASI -->
+<div class="section">
+<div class="title">INFORMASI</div>
+
+<div class="info">
+<div class="card">📍 Perumahan Taman Hasna Blok J.01 Mundu</div>
+<div class="card">⏰ 08.00 - 17.00</div>
+<div class="card">👨‍🔧 Deni Waluyo</div>
+<div class="card">📞 0823-2266-2000</div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+<h3>Peralatan Rusak? Kami Siap Bantu!</h3>
+<p>Hubungi sekarang juga</p>
+
+<a class="btn"
+href="https://api.whatsapp.com/send?phone=6282322662000"
+target="_blank">
+Chat WhatsApp
+</a>
+</div>
+
+<!-- FLOAT WA -->
+<a class="wa" onclick="kirimWA()">💬</a>
+
+<script>
+function kirimWA(){
+let nama = document.getElementById("nama").value;
+let alamat = document.getElementById("alamat").value;
+let layanan = document.getElementById("layanan").value;
+let keluhan = document.getElementById("keluhan").value;
+
+let nomor = "6282322662000";
+
+let pesan =
+"Halo Multi Teknik Mandiri,%0A" +
+"Saya mau service " + layanan + "%0A%0A" +
+"Nama : " + nama + "%0A" +
+"Alamat : " + alamat + "%0A" +
+"Keluhan : " + keluhan;
+
+window.open("https://api.whatsapp.com/send?phone="+nomor+"&text="+pesan, "_blank");
+}
+</script>
+
+</body>
+</html>
